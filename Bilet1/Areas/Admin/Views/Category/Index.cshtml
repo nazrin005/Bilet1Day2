@@ -1,0 +1,49 @@
+﻿@using Bilet1.Models
+@model List<Category>
+<a asp-controller="Category" asp-action="Add" class="btn btn-primary">Add Category</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Delete Status</th>
+            <th scope="col">Delete</th>
+            <th scope="col">Update</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            foreach(Category category in Model)
+			{
+				<tr>
+					<th scope="row">@category.Id</th>
+					<td>@category.Name</td>
+                    @if (category.IsDeleted == false)
+                    {
+                        <td><span class="text-success">Active</span></td>
+                    }
+                    else
+                    {
+                        <td><span class="text-danger">InActive</span></td>
+                    }
+					<td>
+                        @if (category.IsDeleted == false)
+                        {
+                            <form asp-controller="Category" asp-action="Delete" asp-route-id="@category.Id">
+                                <button type="submit" class="btn btn-danger">Delete</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-controller="Category" asp-action="Restore" asp-route-id="@category.Id" >
+                                <button type="submit" class="btn btn-success">Restore</button>
+                            </form>
+                        }
+                    </td>
+                    <td><a asp-controller="Category" asp-action="Update" asp-route-id="@category.Id" class="btn btn-warning">Update</a></td>
+				</tr>         
+            }
+        }
+     
+    </tbody>
+</table>

@@ -1,0 +1,57 @@
+﻿@using Bilet1.Models
+@model List<Product>
+<a asp-controller="Product" asp-action="Create" class="btn btn-primary">Create Product</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Image</th>
+            <th scope="col">Category</th>
+            <th scope="col">Delete Status</th>
+            <th scope="col">Delete</th>
+            <th scope="col">Update</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            foreach (Product product in Model)
+            {
+                <tr>
+                    <th scope="row">@product.Id</th>
+                    <td>@product.Name</td>
+                    <td>
+                        <img width="100"
+                             height="100"
+                             src="~/uploads/products/@product.ImageUrl" alt="">
+                        </td>
+                        <td>@product.Category.Name</td>
+                        @if (product.IsDeleted == false)
+                    {
+                        <td><span class="text-success">Active</span></td>
+                    }
+                    else
+                    {
+                        <td><span class="text-danger">InActive</span></td>
+                    }
+                    <td>
+                            @if (product.IsDeleted == false)
+                        {
+                                <form asp-controller="Product" asp-action="Delete" asp-route-id="@product.Id">
+                                <button type="submit" class="btn btn-danger">Delete</button>
+                            </form>
+                        }
+                        else
+                        {
+                                <form asp-controller="Product" asp-action="Restore" asp-route-id="@product.Id">
+                                <button type="submit" class="btn btn-success">Restore</button>
+                            </form>
+                        }
+                    </td>
+                        <td><a asp-controller="Product" asp-action="Update" asp-route-id="@product.Id" class="btn btn-warning">Update</a></td>
+                </tr>
+            }
+        }
+     
+    </tbody>
+</table>
